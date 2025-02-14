@@ -9,7 +9,6 @@ The `moz.l10n` implementation of this format currently has the following differe
 - `[build]` is ignored
 - `[[excludes]]` are not supported
 - `[[filters]]` are ignored
-- `[[paths]]` must always include both `reference` and `l10n`
 
 ## Top-level Elements
 
@@ -107,9 +106,7 @@ Example:
     l10n = "locales/{locale}/my-file.ftl"
 ```
 
-For bilingual file formats, it's acceptable to just specify the `l10n`
-path, though it's encouraged to define the `reference` to enable more
-tests.
+Both `reference` and `l10n` paths are required.
 
 To limit a particular path pattern to a subset of locales, you can
 specify an optional `locales` entry:
@@ -126,20 +123,8 @@ specify an optional `locales` entry:
 
 The list of locales for a particular path is assumed to be a subset of
 the top-level `locales` entry. Additional locales will be ignored.
-
-The `tests` entry is optional and allows to specify additional tests to
-be run on this set of files. One example would be to run
-platform-specific tests, for example on Android, on a particular set of
-files.
-
-```toml
-[[paths]]
-    reference = "mobile/android/base/locales/en-US/**"
-    l10n = "{l}mobile/android/base/**"
-    test = [
-        "android-dtd",
-    ]
-```
+If a path matches multiple `[[paths]]` entries,
+the `locales` of the last match will override earlier ones.
 
 ## Filters
 
