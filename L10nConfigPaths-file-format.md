@@ -123,8 +123,8 @@ specify an optional `locales` entry:
 
 The list of locales for a particular path is assumed to be a subset of
 the top-level `locales` entry. Additional locales will be ignored.
-If a path matches multiple `[[paths]]` entries,
-the `locales` of the last match will override earlier ones.
+~If a path matches multiple `[[paths]]` entries,
+the `locales` of the last match will override earlier ones.~ [[See #111](https://github.com/mozilla/moz-l10n/issues/111)]
 
 ## Filters
 
